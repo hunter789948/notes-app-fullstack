@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Root layout */
+html,
+body,
+#root {
+  min-height: 100%;
+  background: #050507;
+  color: #e5e7eb;
+  overflow-x: hidden;
+}
+
+/* Subtle animated grid background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Premium glow utility */
+.glow {
+  box-shadow: 0 0 0 transparent;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.glow:hover {
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Smooth scrolling (nice UX) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better text rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
